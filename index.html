@@ -505,3 +505,110 @@ renderGoals();
 </script>
 </body>
 </html>
+
+<!-- STUDENT ACADEMIC PROFILE -->
+<section id="academicProfile" class="page">
+  <div class="hero">
+    <div class="tag">THE CHAMPION ACADEMY</div>
+    <h1>🎓 الملف الدراسي</h1>
+    <p>خصص حسابك الدراسي واختر منهجك وصفك.</p>
+  </div>
+
+  <div class="card">
+    <h3>إعدادات الطالب</h3>
+    <div style="margin-top:15px">
+      <label>الدولة</label>
+      <select id="studentCountry">
+        <option value="العراق">العراق</option>
+      </select>
+    </div>
+
+    <div style="margin-top:15px">
+      <label>المرحلة الدراسية</label>
+      <select id="studentStage">
+        <option value="الابتدائية">الابتدائية</option>
+        <option value="المتوسطة">المتوسطة</option>
+        <option value="الإعدادية">الإعدادية</option>
+      </select>
+    </div>
+
+    <div style="margin-top:15px">
+      <label>الصف</label>
+      <select id="studentGrade"></select>
+    </div>
+
+    <div style="margin-top:15px">
+      <label>الفرع</label>
+      <select id="studentBranch">
+        <option value="عام">عام</option>
+        <option value="علمي">علمي</option>
+        <option value="أدبي">أدبي</option>
+      </select>
+    </div>
+
+    <button class="primary" style="margin-top:18px"
+      onclick="saveAcademicProfile()">حفظ الإعدادات</button>
+
+    <p id="profileMessage" class="muted"
+      style="margin-top:12px"></p>
+  </div>
+</section>
+
+<script>
+(function(){
+  const stage = document.getElementById("studentStage");
+  const grade = document.getElementById("studentGrade");
+  const branch = document.getElementById("studentBranch");
+
+  const grades = {
+    "الابتدائية":["الأول الابتدائي","الثاني الابتدائي","الثالث الابتدائي","الرابع الابتدائي","الخامس الابتدائي","السادس الابتدائي"],
+    "المتوسطة":["الأول المتوسط","الثاني المتوسط","الثالث المتوسط"],
+    "الإعدادية":["الرابع العلمي","الخامس العلمي","السادس العلمي","الرابع الأدبي","الخامس الأدبي","السادس الأدبي"]
+  };
+
+  function updateGrades(){
+    grade.innerHTML="";
+    grades[stage.value].forEach(name=>{
+      const option=document.createElement("option");
+      option.value=name;
+      option.textContent=name;
+      grade.appendChild(option);
+    });
+    updateBranch();
+  }
+
+  function updateBranch(){
+    const isScientific=grade.value.includes("العلمي");
+    const isLiterary=grade.value.includes("الأدبي");
+    branch.value=isScientific?"علمي":isLiterary?"أدبي":"عام";
+    branch.disabled=isScientific||isLiterary;
+  }
+
+  stage.addEventListener("change",updateGrades);
+  grade.addEventListener("change",updateBranch);
+
+  window.saveAcademicProfile=function(){
+    const profile={
+      country:document.getElementById("studentCountry").value,
+      stage:stage.value,
+      grade:grade.value,
+      branch:branch.value
+    };
+    localStorage.setItem("championAcademicProfile",JSON.stringify(profile));
+    document.getElementById("profileMessage").textContent="✓ تم حفظ إعداداتك الدراسية على هذا الجهاز.";
+  };
+
+  updateGrades();
+
+  const saved=JSON.parse(localStorage.getItem("championAcademicProfile")||"null");
+  if(saved){
+    document.getElementById("studentCountry").value=saved.country;
+    stage.value=saved.stage;
+    updateGrades();
+    grade.value=saved.grade;
+    updateBranch();
+    branch.value=saved.branch;
+  }
+})();
+</script>
+

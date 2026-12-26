@@ -2,144 +2,506 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#17231f">
-  <title>THE CHAMPION</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080c0a">
+<title>THE CHAMPION | Elite</title>
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #17231f;
-      color: #f3f2e9;
-      min-height: 100vh;
-      padding: 20px;
-    }
-
-    header {
-      text-align: center;
-      padding: 25px 10px;
-    }
-
-    header h1 {
-      color: #d2b77a;
-      font-size: 30px;
-      letter-spacing: 2px;
-    }
-
-    header p {
-      color: #b9c8ba;
-      margin-top: 10px;
-    }
-
-    .welcome {
-      background: #293a32;
-      padding: 25px;
-      border-radius: 18px;
-      margin: 20px 0;
-    }
-
-    .welcome h2 {
-      color: #d2b77a;
-      margin-bottom: 12px;
-    }
-
-    .welcome p {
-      line-height: 1.8;
-    }
-
-    .sections {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .card {
-      background: #293a32;
-      border: 1px solid #405247;
-      padding: 24px 12px;
-      border-radius: 16px;
-      text-align: center;
-    }
-
-    .card span {
-      font-size: 32px;
-    }
-
-    .card h3 {
-      color: #d2b77a;
-      margin-top: 12px;
-    }
-
-    .card p {
-      color: #c7d0c9;
-      font-size: 13px;
-      margin-top: 8px;
-    }
-
-    footer {
-      text-align: center;
-      color: #d2b77a;
-      margin-top: 35px;
-      font-size: 13px;
-    }
-  </style>
+<style>
+:root {
+  --bg:#080c0a;
+  --panel:#111a15;
+  --panel2:#18251d;
+  --green:#20e878;
+  --text:#f4f7f4;
+  --muted:#9ba99f;
+  --border:#263b2e;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+button,input {font:inherit}
+button {cursor:pointer}
+.layout {display:flex;min-height:100vh}
+.sidebar {
+  width:225px;
+  background:#0b100d;
+  border-left:1px solid var(--border);
+  padding:25px 16px;
+  position:fixed;
+  top:0;bottom:0;
+  right:0;
+}
+.logo {
+  text-align:center;
+  color:var(--green);
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1px;
+  padding:15px 0 35px;
+}
+.logo span {display:block;font-size:35px;margin-bottom:8px}
+.nav button {
+  width:100%;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  background:transparent;
+  border:0;
+  color:var(--muted);
+  padding:15px;
+  border-radius:10px;
+  text-align:right;
+  margin-bottom:7px;
+}
+.nav button.active,.nav button:hover {
+  background:#153021;
+  color:var(--green);
+}
+.main {
+  width:calc(100% - 225px);
+  margin-right:225px;
+  padding:25px;
+  max-width:1600px;
+}
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:25px;
+}
+.topbar p {color:var(--muted);font-size:13px}
+.top-actions {display:flex;gap:9px}
+.small-btn {
+  background:var(--panel);
+  color:var(--green);
+  border:1px solid var(--border);
+  padding:10px 14px;
+  border-radius:9px;
+}
+.hero {
+  background:linear-gradient(115deg,#152c20,#101713 65%,#10251a);
+  border:1px solid #245438;
+  padding:32px;
+  border-radius:18px;
+  margin-bottom:23px;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after {
+  content:"♛";
+  position:absolute;
+  left:30px;
+  top:0;
+  font-size:140px;
+  color:#20e878;
+  opacity:.07;
+}
+.hero .tag {color:var(--green);font-size:12px;letter-spacing:2px}
+.hero h1 {font-size:clamp(28px,5vw,45px);margin:15px 0}
+.hero p {color:#c1cec4;line-height:1.8}
+.green {color:var(--green)}
+.section-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:27px 0 15px;
+  gap:10px;
+}
+.section-title h2 {font-size:19px}
+.section-title small {color:var(--muted)}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:19px;
+  min-width:0;
+}
+.stat-icon {font-size:25px}
+.stat-number {font-size:25px;font-weight:bold;margin:12px 0 5px}
+.muted {color:var(--muted);font-size:13px}
+.progress {
+  height:6px;
+  background:#29362e;
+  border-radius:10px;
+  margin-top:13px;
+  overflow:hidden;
+}
+.progress div {
+  height:100%;
+  background:var(--green);
+  border-radius:10px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  gap:15px;
+}
+.task {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+}
+.task:last-child {border:0}
+.task input {accent-color:var(--green);width:17px;height:17px}
+.task.done span {text-decoration:line-through;color:var(--muted)}
+.action {
+  background:#14251a;
+  border:1px solid #285339;
+  border-radius:11px;
+  padding:15px;
+  color:var(--text);
+  text-align:center;
+}
+.action strong {display:block;color:var(--green);font-size:23px;margin-bottom:8px}
+.action-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:14px;
+}
+.subjects {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.subject {cursor:pointer;transition:.2s}
+.subject:hover {border-color:var(--green);transform:translateY(-2px)}
+.subject b {display:block;margin:10px 0 5px}
+.primary {
+  background:var(--green);
+  color:#061009;
+  border:0;
+  padding:11px 17px;
+  border-radius:9px;
+  font-weight:bold;
+}
+.secondary {
+  background:transparent;
+  border:1px solid var(--green);
+  color:var(--green);
+  padding:10px 14px;
+  border-radius:9px;
+}
+input[type=text] {
+  background:#0b120e;
+  border:1px solid var(--border);
+  color:white;
+  padding:12px;
+  border-radius:9px;
+  width:100%;
+  outline:none;
+}
+.form-row {display:flex;gap:9px;margin-top:13px}
+.page {display:none}
+.page.active {display:block}
+.empty {color:var(--muted);padding:18px 0}
+footer {
+  text-align:center;
+  color:#728278;
+  padding:35px 0 15px;
+  font-size:12px;
+}
+@media(max-width:760px) {
+  .sidebar {
+    position:fixed;top:auto;bottom:0;
+    width:100%;height:67px;
+    padding:5px;
+    border-left:0;border-top:1px solid var(--border);
+    z-index:10;
+  }
+  .logo {display:none}
+  .nav {display:flex;justify-content:space-around}
+  .nav button {
+    display:flex;flex-direction:column;
+    justify-content:center;gap:3px;
+    font-size:10px;padding:7px 3px;
+    margin:0;text-align:center;
+  }
+  .main {width:100%;margin:0;padding:16px 13px 90px}
+  .stats {grid-template-columns:1fr 1fr}
+  .grid {grid-template-columns:1fr}
+  .subjects {grid-template-columns:1fr 1fr}
+  .hero {padding:23px 17px}
+  .topbar {align-items:flex-start}
+}
+</style>
 </head>
 
 <body>
+<div class="layout">
 
-  <header>
-    <h1>THE CHAMPION</h1>
-    <p>STUDY • SPORT • SUCCESS</p>
-  </header>
+<aside class="sidebar">
+  <div class="logo"><span>♛</span>THE CHAMPION</div>
+  <nav class="nav">
+    <button class="active" onclick="showPage('home',this)">🏠 <span data-ar="الرئيسية" data-en="Home">الرئيسية</span></button>
+    <button onclick="showPage('study',this)">📚 <span data-ar="الدراسة" data-en="Study">الدراسة</span></button>
+    <button onclick="showPage('fitness',this)">🏋️ <span data-ar="الرياضة" data-en="Fitness">الرياضة</span></button>
+    <button onclick="showPage('library',this)">📁 <span data-ar="المكتبة" data-en="Library">المكتبة</span></button>
+    <button onclick="showPage('goals',this)">🏆 <span data-ar="الأهداف" data-en="Goals">الأهداف</span></button>
+  </nav>
+</aside>
 
-  <main>
-    <section class="welcome">
-      <h2>أهلاً بك في THE CHAMPION 🏆</h2>
-      <p>
-        نظّم دراستك، تابع نشاطك الرياضي،
-        وحقق أهدافك خطوة بخطوة.
-      </p>
-    </section>
+<main class="main">
 
-    <section class="sections">
+<div class="topbar">
+  <div>
+    <h2 data-ar="مساحة إنجازك" data-en="Your Champion Space">مساحة إنجازك</h2>
+    <p data-ar="خطوة صغيرة كل يوم تصنع فرقاً كبيراً." data-en="Small steps make big progress.">خطوة صغيرة كل يوم تصنع فرقاً كبيراً.</p>
+  </div>
+  <div class="top-actions">
+    <button class="small-btn" onclick="toggleLanguage()">AR / EN</button>
+  </div>
+</div>
 
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="tag">STUDY • TRAIN • ACHIEVE</div>
+    <h1>BE A <span class="green">CHAMPION.</span></h1>
+    <p data-ar="ابدأ بتنظيم دراستك، واهتم بنشاطك، واصنع تقدمك كل يوم." data-en="Organize your studies, stay active and make progress every day.">ابدأ بتنظيم دراستك، واهتم بنشاطك، واصنع تقدمك كل يوم.</p>
+    <br>
+    <button class="primary" onclick="showPage('study',document.querySelectorAll('.nav button')[1])" data-ar="ابدأ الدراسة ←" data-en="Start Studying →">ابدأ الدراسة ←</button>
+  </div>
+
+  <div class="section-title">
+    <h2 data-ar="لوحة التقدم" data-en="Progress Overview">لوحة التقدم</h2>
+    <small data-ar="إنجازاتك اليومية" data-en="Your daily progress">إنجازاتك اليومية</small>
+  </div>
+
+  <div class="stats">
+    <div class="card">
+      <div class="stat-icon">📚</div>
+      <div class="stat-number green" id="taskCount">0</div>
+      <div class="muted" data-ar="مهام دراسية مكتملة" data-en="Completed study tasks">مهام دراسية مكتملة</div>
+    </div>
+    <div class="card">
+      <div class="stat-icon">🏋️</div>
+      <div class="stat-number green">0</div>
+      <div class="muted" data-ar="جلسات رياضية" data-en="Fitness sessions">جلسات رياضية</div>
+    </div>
+    <div class="card">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-number green" id="progressPercent">0%</div>
+      <div class="muted" data-ar="إنجاز المهام" data-en="Task completion">إنجاز المهام</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="section-title"><h2 data-ar="خطة الدراسة اليوم" data-en="Today's Study Plan">خطة الدراسة اليوم</h2></div>
       <div class="card">
-        <span>📚</span>
-        <h3>الدراسة</h3>
-        <p>نظّم دروسك ومهامك</p>
+        <div id="taskList"></div>
+        <div class="form-row">
+          <input id="taskInput" type="text" placeholder="اكتبي مهمة دراسية جديدة...">
+          <button class="primary" onclick="addTask()">+</button>
+        </div>
       </div>
-
+    </div>
+    <div>
+      <div class="section-title"><h2 data-ar="الوصول السريع" data-en="Quick Access">الوصول السريع</h2></div>
       <div class="card">
-        <span>🏃</span>
-        <h3>الرياضة</h3>
-        <p>تابع نشاطك وتمارينك</p>
+        <div class="action-grid">
+          <button class="action" onclick="showPage('study')"><strong>📚</strong><span data-ar="الدراسة" data-en="Study">الدراسة</span></button>
+          <button class="action" onclick="showPage('library')"><strong>📁</strong><span data-ar="المكتبة" data-en="Library">المكتبة</span></button>
+          <button class="action" onclick="showPage('fitness')"><strong>🏋️</strong><span data-ar="الرياضة" data-en="Fitness">الرياضة</span></button>
+          <button class="action" onclick="showPage('goals')"><strong>🎯</strong><span data-ar="الأهداف" data-en="Goals">الأهداف</span></button>
+        </div>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="card">
-        <span>📅</span>
-        <h3>الجدول</h3>
-        <p>خطط ليومك</p>
-      </div>
+<section class="page" id="study">
+  <div class="hero">
+    <div class="tag">THE CHAMPION ACADEMY</div>
+    <h1>📚 <span data-ar="مركز الدراسة" data-en="Study Center">مركز الدراسة</span></h1>
+    <p data-ar="خطط، تعلّم، وحقق أهدافك الدراسية." data-en="Plan, learn and reach your academic goals.">خطط، تعلّم، وحقق أهدافك الدراسية.</p>
+  </div>
+  <div class="section-title"><h2 data-ar="موادي الدراسية" data-en="My Subjects">موادي الدراسية</h2></div>
+  <div class="subjects" id="subjectList">
+    <div class="card subject"><div>➗</div><b>الرياضيات</b><small class="muted">Mathematics</small></div>
+    <div class="card subject"><div>⚛️</div><b>الفيزياء</b><small class="muted">Physics</small></div>
+    <div class="card subject"><div>🧪</div><b>الكيمياء</b><small class="muted">Chemistry</small></div>
+    <div class="card subject"><div>🧬</div><b>الأحياء</b><small class="muted">Biology</small></div>
+    <div class="card subject"><div>📖</div><b>اللغة العربية</b><small class="muted">Arabic</small></div>
+    <div class="card subject"><div>🌍</div><b>الإنجليزية</b><small class="muted">English</small></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 data-ar="إضافة مادة جديدة" data-en="Add a subject">إضافة مادة جديدة</h3>
+    <div class="form-row">
+      <input id="subjectInput" type="text" placeholder="اسم المادة">
+      <button class="primary" onclick="addSubject()">إضافة</button>
+    </div>
+  </div>
+</section>
 
-      <div class="card">
-        <span>🏆</span>
-        <h3>الإنجازات</h3>
-        <p>تابع تقدمك</p>
-      </div>
+<section class="page" id="fitness">
+  <div class="hero">
+    <div class="tag">FITNESS CENTER</div>
+    <h1>🏋️ <span data-ar="النشاط والرياضة" data-en="Fitness Center">النشاط والرياضة</span></h1>
+    <p data-ar="حركة منتظمة، راحة كافية، ونشاط يناسب مستواك." data-en="Regular movement, enough rest and activity at your level.">حركة منتظمة، راحة كافية، ونشاط يناسب مستواك.</p>
+  </div>
+  <div class="subjects">
+    <div class="card"><div>🚶</div><b data-ar="المشي" data-en="Walking">المشي</b><p class="muted" data-ar="نشاط يومي لطيف" data-en="Gentle daily activity">نشاط يومي لطيف</p></div>
+    <div class="card"><div>🧘</div><b data-ar="المرونة" data-en="Flexibility">المرونة</b><p class="muted" data-ar="تمارين تمدد مريحة" data-en="Gentle stretches">تمارين تمدد مريحة</p></div>
+    <div class="card"><div>🏃</div><b data-ar="الحركة" data-en="Movement">الحركة</b><p class="muted" data-ar="نشاط حسب القدرة" data-en="Activity at your level">نشاط حسب القدرة</p></div>
+  </div>
+</section>
 
-    </section>
-  </main>
+<section class="page" id="library">
+  <div class="hero">
+    <div class="tag">YOUR PERSONAL LIBRARY</div>
+    <h1>📁 <span data-ar="مكتبتي الدراسية" data-en="My Study Library">مكتبتي الدراسية</span></h1>
+    <p data-ar="مكان واحد لملفاتك وملخصاتك وملاحظاتك." data-en="One place for your files, notes and summaries.">مكان واحد لملفاتك وملخصاتك وملاحظاتك.</p>
+  </div>
+  <div class="card">
+    <h3 data-ar="اختاري ملفات من جهازك" data-en="Choose files from your device">اختاري ملفات من جهازك</h3>
+    <p class="muted" style="margin:10px 0">PDF • Images • Documents</p>
+    <input type="file" id="fileInput" multiple accept=".pdf,image/*,.doc,.docx">
+    <div id="fileList" class="empty">لا توجد ملفات مختارة بعد.</div>
+  </div>
+  <p class="muted" style="margin-top:12px" data-ar="ملاحظة: هذه معاينة محلية فقط. سنضيف التخزين الدائم والحسابات السحابية في مرحلة لاحقة." data-en="Note: This is a local preview. Cloud storage and accounts will be added later.">ملاحظة: هذه معاينة محلية فقط. سنضيف التخزين الدائم والحسابات السحابية في مرحلة لاحقة.</p>
+</section>
 
-  <footer>
-    DISCIPLINE BUILDS CHAMPIONS
-  </footer>
+<section class="page" id="goals">
+  <div class="hero">
+    <div class="tag">YOUR NEXT LEVEL</div>
+    <h1>🏆 <span data-ar="أهدافك وإنجازاتك" data-en="Goals & Achievements">أهدافك وإنجازاتك</span></h1>
+    <p data-ar="التقدم يبدأ بهدف واضح وخطوة صغيرة." data-en="Progress starts with a clear goal and a small step.">التقدم يبدأ بهدف واضح وخطوة صغيرة.</p>
+  </div>
+  <div class="card">
+    <h3 data-ar="هدفي القادم" data-en="My next goal">هدفي القادم</h3>
+    <div class="form-row">
+      <input id="goalInput" type="text" placeholder="اكتبي هدفك...">
+      <button class="primary" onclick="addGoal()">إضافة</button>
+    </div>
+    <div id="goalList" class="empty"></div>
+  </div>
+</section>
 
+<footer>THE CHAMPION • DISCIPLINE BUILDS CHAMPIONS</footer>
+</main>
+</div>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("championTasks") || "[]");
+let goals = JSON.parse(localStorage.getItem("championGoals") || "[]");
+let currentLang = "ar";
+
+function showPage(id,btn) {
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  window.scrollTo(0,0);
+}
+function renderTasks() {
+  const list=document.getElementById("taskList");
+  list.innerHTML="";
+  tasks.forEach((task,i)=>{
+    const label=document.createElement("label");
+    label.className="task"+(task.done?" done":"");
+    const check=document.createElement("input");
+    check.type="checkbox";
+    check.checked=task.done;
+    check.onchange=()=>{
+      tasks[i].done=check.checked;
+      saveTasks();
+    };
+    const span=document.createElement("span");
+    span.textContent=task.text;
+    label.append(check,span);
+    list.appendChild(label);
+  });
+  const done=tasks.filter(t=>t.done).length;
+  document.getElementById("taskCount").textContent=done;
+  document.getElementById("progressPercent").textContent=
+    (tasks.length?Math.round(done/tasks.length*100):0)+"%";
+}
+function saveTasks() {
+  localStorage.setItem("championTasks",JSON.stringify(tasks));
+  renderTasks();
+}
+function addTask() {
+  const input=document.getElementById("taskInput");
+  if(!input.value.trim()) return;
+  tasks.push({text:input.value.trim(),done:false});
+  input.value="";
+  saveTasks();
+}
+function addSubject() {
+  const input=document.getElementById("subjectInput");
+  if(!input.value.trim()) return;
+  const card=document.createElement("div");
+  card.className="card subject";
+  const icon=document.createElement("div");
+  icon.textContent="📘";
+  const name=document.createElement("b");
+  name.textContent=input.value.trim();
+  const desc=document.createElement("small");
+  desc.className="muted";
+  desc.textContent="My Subject";
+  card.append(icon,name,desc);
+  document.getElementById("subjectList").appendChild(card);
+  input.value="";
+}
+function addGoal() {
+  const input=document.getElementById("goalInput");
+  if(!input.value.trim()) return;
+  goals.push(input.value.trim());
+  localStorage.setItem("championGoals",JSON.stringify(goals));
+  input.value="";
+  renderGoals();
+}
+function renderGoals() {
+  const list=document.getElementById("goalList");
+  list.innerHTML="";
+  goals.forEach(g=>{
+    const p=document.createElement("p");
+    p.textContent="🎯 "+g;
+    p.style.padding="10px 0";
+    list.appendChild(p);
+  });
+  if(!goals.length) list.textContent="لا توجد أهداف بعد.";
+}
+document.getElementById("fileInput").addEventListener("change",function(){
+  const list=document.getElementById("fileList");
+  list.innerHTML="";
+  Array.from(this.files).forEach(file=>{
+    const p=document.createElement("p");
+    p.textContent="📄 "+file.name;
+    p.style.padding="8px 0";
+    list.appendChild(p);
+  });
+});
+function toggleLanguage() {
+  currentLang=currentLang==="ar"?"en":"ar";
+  document.documentElement.lang=currentLang;
+  document.documentElement.dir=currentLang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-ar]").forEach(el=>{
+    el.textContent=el.dataset[currentLang];
+  });
+  document.getElementById("taskInput").placeholder=
+    currentLang==="ar"?"اكتبي مهمة دراسية جديدة...":"Add a study task...";
+  document.getElementById("subjectInput").placeholder=
+    currentLang==="ar"?"اسم المادة":"Subject name";
+  document.getElementById("goalInput").placeholder=
+    currentLang==="ar"?"اكتبي هدفك...":"Write your goal...";
+}
+renderTasks();
+renderGoals();
+</script>
 </body>
 </html>
- 
